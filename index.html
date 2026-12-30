@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101010">
 <title>Tap Saku · Catatan keuangan</title>
-<link rel="stylesheet" href="style.css?v=dark-jelly">
+<link rel="stylesheet" href="style.css?v=targets-1">
 <script src="google-drive-config.js?v=tap-saku"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<script defer src="ledger.js?v=dark-jelly"></script>
-<script defer src="google-drive.js?v=tap-saku"></script>
+<script defer src="ledger.js?v=targets-1"></script>
+<script defer src="targets.js?v=targets-1"></script>
+<script defer src="google-drive.js?v=targets-1"></script>
 </head>
 <body>
 <section id="loginGate" class="login-gate" aria-labelledby="loginTitle">
@@ -47,6 +48,12 @@
   </section>
   <button id="add" class="primary">＋ Catat transaksi</button>
   <button id="savings" class="row"><span class="coin" aria-hidden="true">✦</span><span>Tabungan bulan ini<b id="saved"></b></span><span aria-hidden="true">→</span></button>
+  <section aria-labelledby="targetsTitle">
+    <h2 id="targetsTitle">Target tabungan</h2>
+    <p id="targetReminder" role="status" hidden></p>
+    <div id="targetList"></div>
+    <button id="newTarget" class="primary">＋ Buat target</button>
+  </section>
   <section id="breakdown"><h2>Pengeluaran per kategori</h2><div id="chart"></div></section>
   <h2>Riwayat transaksi</h2>
   <div class="filters" role="group" aria-label="Filter transaksi">
@@ -88,6 +95,7 @@
       <input type="range" id="slider" aria-label="Nominal cepat">
     </div>
     <label id="categoryLabel">Kategori<select id="category"></select></label>
+    <label id="targetLink" hidden>Target tabungan<select id="transactionTarget"></select></label>
     <label>Tanggal<input id="date" type="date" required></label>
     <label>Catatan (opsional)<input id="memo" maxlength="100"></label>
     <fieldset><legend>Prioritas (opsional)</legend><div id="stars" class="row"></div></fieldset>
@@ -95,6 +103,19 @@
     <p id="error" role="alert"></p>
     <button class="primary" id="save">Simpan transaksi</button>
     <button type="button" id="remove" hidden>Hapus transaksi</button>
+  </form>
+</dialog>
+<dialog id="targetEditor" class="sheet" aria-labelledby="targetTitle">
+  <form id="targetForm">
+    <div class="row"><h2 id="targetTitle">Buat target</h2><button class="icon" type="button" data-close aria-label="Tutup">×</button></div>
+    <label>Nama target<input id="targetName" required maxlength="48" placeholder="Contoh: Dana darurat"></label>
+    <label>Nominal target (<span id="targetUnit"></span>)<input id="targetAmount" required type="number" inputmode="decimal" max="999999999999"></label>
+    <label>Tanggal tujuan (opsional)<input id="targetDate" type="date" max="9999-12-31"></label>
+    <label>Nominal sekali tap (opsional)<input id="targetTap" type="number" inputmode="decimal" max="999999999999"></label>
+    <label>Pengingat<select id="targetRepeat"><option value="">Nonaktif</option><option value="DAILY">Setiap hari</option><option value="WEEKLY">Setiap minggu</option></select></label>
+    <label>Jam pengingat<input id="targetTime" type="time" value="19:00" required></label>
+    <p id="targetError" role="alert"></p>
+    <button class="primary">Simpan target</button>
   </form>
 </dialog>
 <div id="toast" role="status" hidden></div>

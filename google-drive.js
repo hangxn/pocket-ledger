@@ -58,7 +58,7 @@
   async function backup() {
     const boundary = `tap_saku_${crypto.randomUUID()}`;
     const metadata = JSON.stringify({name: fileName, parents: ['appDataFolder'], mimeType: 'application/json'});
-    const data = JSON.stringify({version: 1, rows});
+    const data = JSON.stringify({version: 2, rows, targets: settings.targets || []});
     await request('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', {
       method: 'POST',
       headers: {'Content-Type': `multipart/related; boundary=${boundary}`},
@@ -76,11 +76,19 @@
     }
     const [file] = files;
     const snapshot = await request(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(file.id)}?alt=media`);
-    if (snapshot?.version !== 1 || !validRows(snapshot.rows)) throw Error('Format cadangan tidak valid.');
+    if (![1, 2].includes(snapshot?.version) || !validRows(snapshot.rows) ||
+        (snapshot.version === 2 && !window.savingsTargets.valid(snapshot.targets))) {
+      throw Error('Format cadangan tidak valid.');
+    }
     const date = new Date(file.createdTime).toLocaleString('id-ID');
     if (!confirm(`Pulihkan cadangan ${date} (${snapshot.rows.length} transaksi)? Catatan akun yang ada di perangkat ini akan diganti.`)) return;
     // Preserve a local recovery copy before replacing any records.
-    localStorage.setItem(storageKey(`${store}:before-restore`), JSON.stringify(rows));
+    localStorage.setItem(storageKey(`${store}:before-restore`), JSON.stringify({rows, settings}));
+    if (snapshot.version === 2) {
+      const nextSettings = {...settings, targets: snapshot.targets};
+      localStorage.setItem(storageKey('ledger-settings'), JSON.stringify(nextSettings));
+      settings = nextSettings;
+    }
     localStorage.setItem(storageKey(store), JSON.stringify(snapshot.rows));
     rows = snapshot.rows;
     render();

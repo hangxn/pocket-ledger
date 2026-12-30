@@ -159,6 +159,7 @@ function render() {
   document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed',b.dataset.filter === filter));
   history($('list'),items.filter(r => filter === 'all' || r.kind === filter));
   if ($('detail').open) updateDetail();
+  document.dispatchEvent(new Event('ledger-rendered'));
 }
 function changeMonth(offset) {
   const date = new Date(month+'-01T12:00');
@@ -232,11 +233,12 @@ function paintSlider() {
   const share = (slider.valueAsNumber-Number(slider.min))/(Number(slider.max)-Number(slider.min));
   slider.style.setProperty('--fill', `${share*100}%`);
 }
-function openEditor(record,kind='expense') {
+function openEditor(record,kind='expense',targetId='') {
   editing = record;
   $('form').reset();
   $('title').textContent = record ? 'Ubah transaksi' : 'Catat transaksi';
   $('kind').value = record?.kind || kind;
+  window.savingsTargets?.link(record?.targetId || targetId);
   $('category').value = record?.category || (kind==='income' ? 'Salary' : 'Food');
   $('date').value = record?.date || (month===today().slice(0,7) ? today() : month+'-01');
   $('memo').value = record?.memo || '';
@@ -343,6 +345,7 @@ function init() {
   for (const [key,label] of Object.entries(categories)) if (key!=='Saving') $('category').add(new Option(label,key));
   $('add').onclick = () => openEditor(null);
   $('kind').onchange = () => {
+    window.savingsTargets?.link($('transactionTarget').value);
     $('categoryLabel').hidden = $('kind').value==='saving';
     $('category').value = $('kind').value==='income' ? 'Salary' : 'Food';
   };
@@ -405,6 +408,7 @@ function init() {
     e.preventDefault();
     const kind = $('kind').value;
     const record = {kind,currency:currency(),cents:Math.round($('amount').valueAsNumber*factor()),category:kind==='saving'?'Saving':$('category').value,date:$('date').value,memo:$('memo').value.trim(),priority};
+    if (kind === 'saving' && $('transactionTarget').value) record.targetId = $('transactionTarget').value;
     if (!Number.isSafeInteger(record.cents) || record.cents<1 || !/^\d{4}-\d\d-\d\d$/.test(record.date)) {
       $('error').textContent = 'Periksa nominal dan tanggal.';
       return;

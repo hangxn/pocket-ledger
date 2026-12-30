@@ -143,3 +143,10 @@ meter::-webkit-meter-optimum-value,#fill{background:repeating-linear-gradient(13
 .google-login, .login-card .text-button { width: 100%; margin-top: 12px; }
 .login-status, .account-status { margin-top: 12px; font-size: .9rem; }
 #connectGoogle, #restoreDrive, #googleLogout { margin-top: 10px; }
+
+.target-card { background:var(--paper); border:var(--line); box-shadow:var(--shadow); padding:16px; margin:16px 0; overflow-wrap:anywhere; }
+.target-card h3 { margin:0 0 8px; }
+.target-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.target-fill { height:100%; background:repeating-linear-gradient(135deg,var(--red) 0 9px,#fff 9px 12px,#000 12px 14px); transition:width .45s ease-out; }
+#targetReminder { padding:10px; border-left:5px solid var(--red); }
+#targetError { color:var(--red); }
