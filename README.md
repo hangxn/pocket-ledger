@@ -1,21 +1,11 @@
 # Pocket Ledger
 
-A modern, offline-first finance tracker that runs as a web app and builds as an Android APK.
+[Catat keuangan](https://hangxn.github.io/pocket-ledger/) dalam bahasa Indonesia. Pilih bulan, catat pemasukan, pengeluaran atau tabungan, lalu ketuk transaksi untuk mengubah atau menghapusnya. Ketuk kartu tabungan untuk mengatur target bulanan.
 
-## Features
+Saldo bulanan = pemasukan − pengeluaran − tabungan. Catatan lama dalam USD tetap dalam USD. Pilih Rp atau USD untuk melihat dan mencatat transaksi terpisah. Tidak ada konversi otomatis.
 
-- Record income and expenses
-- Monthly balance, income, and expense totals
-- Spending breakdown by category
-- Edit and delete transactions
-- Local device storage; no account or server required
-- Smooth motion with reduced-motion support
-- GitHub Pages deployment and APK artifact through GitHub Actions
+Buka Pengaturan untuk mengurangi gerakan atau mematikan efek komik. Data tersimpan secara lokal, terpisah antara browser dan aplikasi Android. Menghapus data situs atau aplikasi akan menghapus catatan.
 
-## Run
+## Menjalankan aplikasi
 
-Open `index.html` directly, or enable GitHub Pages for the repository root.
-
-## APK
-
-Push to `main`, then open the **Build Pocket Ledger APK** workflow under Actions. Download the `pocket-ledger-debug-apk` artifact after the run completes.
+Buka `index.html` bersama `style.css` dan `ledger.js` dalam folder yang sama. GitHub Pages menerbitkan isi cabang `main`. GitHub Actions membuat APK debug pada setiap push ke `main`. Unduh artefak `pocket-ledger-debug-apk` dan ekstrak `app-debug.apk`. Kunci debug bisa berubah antarbuild sehingga Android dapat menolak pembaruan.
