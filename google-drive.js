@@ -142,30 +142,6 @@
     } catch { fail('Tidak dapat membuka Google. Coba lagi.'); }
   }
 
-  function autoConnect() {
-    if (localOnly) {
-      loginStatus.textContent = 'Mode Android lokal aktif. Google Drive tersedia melalui versi web.';
-      updateControls();
-      return;
-    }
-    if (!configured) {
-      loginStatus.textContent = 'Google Drive belum aktif. Masuk lokal tersedia sekarang.';
-      updateControls();
-      return;
-    }
-    loginStatus.textContent = 'Menghubungkan ke Google…';
-    const tryLogin = () => {
-      if (window.google?.accounts?.oauth2) login();
-      else setTimeout(tryLogin, 250);
-    };
-    setTimeout(tryLogin, 250);
-    setTimeout(() => {
-      if ($('loginGate').hidden || busy) return;
-      loginStatus.textContent = 'Jendela Google belum terbuka. Ketuk Masuk dengan Google untuk mencoba lagi.';
-      updateControls();
-    }, 5000);
-  }
-
   $('localMode').onclick = () => {
     showLedger('');
     accountStatus.textContent = localOnly ? 'Google Drive tersedia di versi web.' : 'Mode lokal. Catatan ini terpisah dari catatan akun Google.';
@@ -185,5 +161,4 @@
   if (localOnly) loginStatus.textContent = 'Masuk dengan Google tersedia di versi web. Lanjutkan secara lokal di Android.';
   else if (!configured) loginStatus.textContent = 'Masuk dengan Google belum diaktifkan. Kamu bisa lanjut secara lokal.';
   updateControls();
-  autoConnect();
 })();
