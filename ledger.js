@@ -153,10 +153,16 @@ function updateDetail() {
   $('goal').value = goal/factor();
   const share = Math.min(100,Math.floor(saved/goal*100));
   $('progress').setAttribute('aria-valuenow',share);
-  $('fill').style.width = share+'%';
+  const fill = $('fill');
+  fill.style.width = share+'%';
   $('percent').textContent = share+'%';
   $('remaining').textContent = saved >= goal ? 'Target tercapai!' : `Kurang ${money(goal-saved)} lagi.`;
-  if (share) effect($('percent'),'ゴゴゴ');
+  if (share && !reduced()) {
+    fill.classList.remove('surge');
+    void fill.offsetWidth;
+    fill.classList.add('surge');
+    effect($('percent'),'ゴゴゴ');
+  }
   // Detail and dashboard use separate nodes for the same record.
   $('history').replaceChildren();
   for (const r of items) {
@@ -187,7 +193,18 @@ function setAmount(value) {
   roll($('counter'),Math.round(value*factor()));
   const atMax = value === Number($('slider').max);
   $('max').hidden = !atMax;
-  if (atMax) effect($('max'),'ギュン!');
+  paintSlider();
+  if (atMax) {
+    effect($('max'),'ギュン!');
+    if (!reduced()) $('slider').animate([
+      {transform:'scaleX(1)'}, {transform:'scaleX(1.035)'}, {transform:'scaleX(.99)'}, {transform:'none'}
+    ], {duration:300});
+  }
+}
+function paintSlider() {
+  const slider = $('slider');
+  const share = (slider.valueAsNumber-Number(slider.min))/(Number(slider.max)-Number(slider.min));
+  slider.style.setProperty('--fill', `${share*100}%`);
 }
 function openEditor(record,kind='expense') {
   editing = record;
@@ -201,6 +218,7 @@ function openEditor(record,kind='expense') {
   $('amount').step = $('amount').min = 1/factor();
   $('amount').value = record ? record.cents/factor() : '';
   $('options').hidden = true;
+  $('max').hidden = true;
   $('categoryLabel').hidden = $('kind').value==='saving';
   $('remove').hidden = !record;
   $('remove').disabled = false;
@@ -312,12 +330,21 @@ function init() {
     });
     $('slider').value = $('amount').value || 25*scale;
     if (!$('amount').value) setAmount(25*scale);
-    else $('counter').textContent = money($('amount').valueAsNumber*factor());
+    else {
+      roll($('counter'),Math.round($('amount').valueAsNumber*factor()));
+      paintSlider();
+    }
   };
   $('slider').oninput = () => setAmount($('slider').valueAsNumber);
   $('amount').oninput = () => {
     $('slider').value = $('amount').value;
-    $('counter').textContent = $('amount').value ? money($('amount').valueAsNumber*factor()) : '';
+    if ($('amount').value) roll($('counter'),Math.round($('amount').valueAsNumber*factor()));
+    else {
+      cancelAnimationFrame(Number($('counter').dataset.frame));
+      delete $('counter').dataset.value;
+      $('counter').textContent = '';
+    }
+    paintSlider();
     $('max').hidden = true;
   };
   for (let n=1;n<=5;n++) {

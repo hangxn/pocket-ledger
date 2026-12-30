@@ -18,3 +18,15 @@ i{display:none;position:absolute;right:4px;top:-15px;z-index:3;color:#1555db;fon
 @keyframes slide{from{transform:translateY(100%);opacity:.5}}@keyframes fade{from{opacity:0}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pop{0%{transform:scale(.6,1.3);opacity:0}65%{transform:scale(1.12,.94)}}@keyframes brush{from{clip-path:inset(0 100% 0 0)}}@keyframes slash{from{scale:0 1}to{opacity:0;scale:1.2 1}}@keyframes puff{to{transform:translate(-22px,-15px) scale(1.6);opacity:0}}@keyframes drop{0%{transform:translateY(-160%)}65%{transform:translateY(6px) scaleY(.88)}}@keyframes timer{to{transform:scaleX(0)}}
 .reduced *,.reduced *:before,.reduced *:after{transition:none!important;animation:none!important}.reduced .sheet[open],.reduced #detail section,.reduced #toast{animation:fade .15s!important}.reduced .sheet.exiting{animation:fade .15s reverse forwards!important}.reduced i,.reduced #toast:after{display:none}.reduced button:active{transform:none}
 @media(max-width:360px){main{padding-inline:12px}.period{gap:5px}.summary{padding:14px}.totals b{font-size:.9rem}}
+
+#slider{appearance:none;height:44px;background:transparent}
+#slider::-webkit-slider-runnable-track{height:12px;border:var(--line);border-radius:10px;background:linear-gradient(to right,var(--blue) var(--fill,0%),#e4e7de var(--fill,0%))}
+#slider::-webkit-slider-thumb{appearance:none;width:24px;height:24px;margin-top:-8px;background:var(--yellow);border:var(--line);border-radius:50%}
+#slider::-moz-range-track{height:8px;border:var(--line);border-radius:10px;background:#e4e7de}
+#slider::-moz-range-progress{height:8px;background:var(--blue)}
+#slider::-moz-range-thumb{width:20px;height:20px;background:var(--yellow);border:var(--line);border-radius:50%}
+.comic #fill:not(.surge):after{content:none}
+.comic #toast.burst{animation:drop .4s}
+#quickToggle,#confirmRow{position:relative}
+.comic input[role=switch]:checked:before{animation:switch-smear .32s ease-out}
+@keyframes switch-smear{0%{transform:translateX(0) scaleX(1.5)}70%{transform:translateX(27px) scaleX(.92)}100%{transform:translateX(24px)}}
