@@ -29,6 +29,27 @@ function preferences() {
   document.body.classList.toggle('comic', $('comic').checked);
   if (reduced()) document.getAnimations().forEach(a => a.cancel());
 }
+function applyTheme() {
+  const dark = settings.theme !== 'light';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#101010' : '#ffffff';
+  $('theme').setAttribute('aria-pressed', dark);
+  $('theme').textContent = dark ? '☾' : '☀';
+}
+
+const jellyAnimations = new WeakMap();
+function jellyClick(event) {
+  const button = event.target.closest('button');
+  if (!button || button.disabled || reduced() || systemMotion.matches) return;
+  jellyAnimations.get(button)?.cancel();
+  jellyAnimations.set(button, button.animate([
+    {transform:'scale(.95, .85)', offset:0},
+    {transform:'scale(1.07, 1.16)', offset:.30},
+    {transform:'scale(.97, .93)', offset:.55},
+    {transform:'scale(1.015, 1.035)', offset:.78},
+    {transform:'scale(1)', offset:1}
+  ], {duration:440, easing:'ease-out'}));
+}
 function remember() {
   try { localStorage.setItem('ledger-settings',JSON.stringify(settings)); }
   catch { notify('Pengaturan tidak tersimpan.'); }
@@ -268,6 +289,13 @@ function save(next, record) {
 }
 function init() {
   if (!load()) return;
+  applyTheme();
+  $('theme').onclick = () => {
+    settings.theme = settings.theme === 'light' ? 'dark' : 'light';
+    applyTheme();
+    remember();
+  };
+  document.addEventListener('click',jellyClick,true);
   $('currency').value = settings.currency || (rows.some(r=>!r.currency) ? 'USD' : 'IDR');
   $('reduce').checked = !!settings.reduce;
   $('comic').checked = settings.comic !== false;

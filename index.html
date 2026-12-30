@@ -1,17 +1,20 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#101010">
 <title>Pocket Ledger · Catatan keuangan</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="ledger.js"></script>
+<link rel="stylesheet" href="style.css?v=dark-jelly">
+<script defer src="ledger.js?v=dark-jelly"></script>
 </head>
 <body>
 <main>
   <header class="row"><h1><span aria-hidden="true">✦</span> Pocket Ledger</h1>
-    <button id="settings" aria-label="Pengaturan" class="icon">⚙</button>
+    <div class="header-actions">
+      <button id="theme" aria-label="Mode gelap" aria-pressed="true" class="icon">☾</button>
+      <button id="settings" aria-label="Pengaturan" class="icon">⚙</button>
+    </div>
   </header>
   <div class="row period">
     <button id="prev" aria-label="Bulan sebelumnya">‹</button>

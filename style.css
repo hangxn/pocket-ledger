@@ -64,3 +64,62 @@ meter::-webkit-meter-optimum-value,#fill{background:repeating-linear-gradient(13
 #tip{border-radius:14px}.sheet{margin:auto auto 0;box-shadow:none}
 .primary:focus-visible,.icon:focus-visible{outline:3px solid var(--red);outline-offset:4px}
 @media(max-width:620px){main{border-inline:none}.period select{max-width:95px}}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --night: #101010;
+  --panel: #1b1b1b;
+  --paper: #222;
+  --light-ink: #f7f4f2;
+  --line: 3px solid var(--light-ink);
+  --red: #ff505c;
+  background: var(--night);
+  color: var(--light-ink);
+}
+
+[data-theme="dark"] body {
+  background-color: var(--night);
+  background-image: radial-gradient(#777 1px, transparent 1px);
+}
+[data-theme="dark"] main { background: var(--night); }
+[data-theme="dark"] button,
+[data-theme="dark"] input,
+[data-theme="dark"] select { background-color: var(--paper); }
+[data-theme="dark"] .summary {
+  background: radial-gradient(#3c3c3c 1px, transparent 1px) 0 0 / 7px 7px, var(--panel);
+}
+[data-theme="dark"] :is(.primary, .manga-badge),
+[data-theme="dark"] .manga-badge::after {
+  background: var(--red);
+  color: #111;
+}
+[data-theme="dark"] :is(#savings, #detailHeader, #tip, #chart .row),
+[data-theme="dark"] #tip::after {
+  background: var(--panel);
+  color: var(--light-ink);
+}
+[data-theme="dark"] #breakdown {
+  background: radial-gradient(#666 1px, transparent 1px) 0 0 / 6px 6px, var(--panel);
+}
+[data-theme="dark"] .filters [aria-pressed="true"],
+[data-theme="dark"] #theme { background: var(--light-ink); color: #111; }
+[data-theme="dark"] .entry .income { color: var(--light-ink); }
+[data-theme="dark"] :is(.entry strong, #error, #remove) { color: #ff959d; }
+[data-theme="dark"] #remove.ready { color: white; }
+[data-theme="dark"] #save.done { color: white; }
+[data-theme="dark"] .summary .icon { background: white; color: #111; }
+[data-theme="dark"] small { color: #ccc; }
+[data-theme="dark"] :is(#percent, #max, #toast, #pills button) { color: #111; }
+[data-theme="dark"] .track { background: var(--night); }
+[data-theme="dark"] meter::-webkit-meter-bar { background: var(--night); }
+[data-theme="dark"] :is(button, input, select):focus-visible { outline-color: var(--red); }
+
+@media (prefers-reduced-motion: reduce) {
+  button:active { transform: none; }
+}
