@@ -30,3 +30,37 @@ i{display:none;position:absolute;right:4px;top:-15px;z-index:3;color:#1555db;fon
 #quickToggle,#confirmRow{position:relative}
 .comic input[role=switch]:checked:before{animation:switch-smear .32s ease-out}
 @keyframes switch-smear{0%{transform:translateX(0) scaleX(1.5)}70%{transform:translateX(27px) scaleX(.92)}100%{transform:translateX(24px)}}
+
+/* Manga dashboard direction: white paper, ink rules, red impact marks. */
+:root{--ink:#090909;--paper:#fff;--lime:#f2f2f2;--blue:#154fe5;--yellow:#ffe100;--red:#e21b23;--line:3px solid var(--ink);--shadow:6px 6px var(--ink);background:#fff;color:var(--ink)}
+body{background-color:#fff;background-image:radial-gradient(#111 1px,transparent 1px);background-size:7px 7px;background-position:-2px -2px}
+main{background:#fff;min-height:100dvh;border-left:var(--line);border-right:var(--line);padding-top:calc(20px + env(safe-area-inset-top))}
+header{border-bottom:var(--line);padding-bottom:14px}h1{font-family:Impact,"Arial Black",sans-serif;letter-spacing:.02em;text-transform:uppercase;font-size:1.55rem}h1 span{color:var(--red);-webkit-text-stroke:2px var(--ink)}
+h2{font-family:Impact,"Arial Black",sans-serif;text-transform:uppercase;letter-spacing:.03em}main h2{border-left:10px solid var(--red);padding-left:8px}
+button,input,select{border:var(--line);border-radius:2px;background:#fff;box-shadow:3px 3px var(--ink)}button:active{box-shadow:1px 1px var(--ink)}.icon,.period button{border-radius:0;box-shadow:3px 3px var(--ink)}
+.period{border-bottom:var(--line);padding:12px 0}.period strong{font-family:Impact,"Arial Black",sans-serif;text-transform:uppercase;letter-spacing:.04em}.period select{border-radius:0}
+.summary{border:var(--line);border-radius:0;box-shadow:var(--shadow);background:var(--ink);color:#fff;margin:22px 0 28px;overflow:visible;transform:rotate(-.5deg)}.summary .icon{background:#fff;color:var(--ink);border-radius:50%;border:2px solid var(--ink);box-shadow:none}.summary .total{color:#fff;font-family:Impact,"Arial Black",sans-serif;letter-spacing:.02em}.manga-badge{position:absolute;right:-12px;top:-28px;background:var(--red);color:#fff;border:var(--line);padding:8px 13px 7px;font-family:Impact,"Arial Black",sans-serif;font-size:1.25rem;letter-spacing:.05em;transform:rotate(7deg);box-shadow:4px 4px var(--ink);clip-path:polygon(5% 11%,92% 0,100% 78%,75% 100%,8% 90%,0 38%)}.manga-badge span{font-size:1.8rem}.summary:after{content:"";position:absolute;bottom:-18px;left:34px;width:26px;height:26px;background:var(--ink);clip-path:polygon(0 0,100% 0,20% 100%)}
+.primary{background:var(--red);color:#fff;border:var(--line);border-radius:0;box-shadow:6px 6px var(--ink);font-family:Impact,"Arial Black",sans-serif;text-transform:uppercase;letter-spacing:.05em}.primary:active{box-shadow:2px 2px var(--ink)}#savings,#detailHeader{border:var(--line);border-radius:0;box-shadow:var(--shadow);background:#fff;color:var(--ink);position:relative}#savings:before{content:"";position:absolute;left:-3px;top:-3px;bottom:-3px;width:10px;background:var(--yellow);border-right:var(--line)}#savings .coin,#detailHeader .coin{border:var(--line);border-radius:50%;box-shadow:3px 3px var(--ink)}
+.filters{border-bottom:var(--line);padding-bottom:13px}.filters button{border-radius:0;border:var(--line);box-shadow:3px 3px var(--ink);font-family:Impact,"Arial Black",sans-serif;text-transform:uppercase}.filters [aria-pressed=true]{background:var(--ink);color:#fff}
+.entry{border:var(--line);border-radius:0;background:#fff;box-shadow:4px 4px var(--ink);position:relative}.entry:nth-child(odd){transform:rotate(.35deg)}.entry:nth-child(even){transform:rotate(-.25deg)}.entry strong{font-family:Impact,"Arial Black",sans-serif;font-size:1.05rem}.entry .income{color:#111}.entry .saving{color:var(--red)}small{color:#333}.entry:after{content:"";position:absolute;right:10px;bottom:5px;width:28px;height:4px;background:var(--red);transform:rotate(-8deg)}
+meter::-webkit-meter-optimum-value{background:repeating-linear-gradient(135deg,var(--red) 0 8px,#ff7070 8px 14px)}meter::-webkit-meter-bar{border:var(--line);border-radius:0;background:#fff}
+dialog{border:var(--line);border-radius:0;box-shadow:10px 10px var(--ink)}.sheet{border-radius:0;margin:auto}.sheet .row:first-child,#detailHeader{border-bottom:var(--line);padding-bottom:14px}.sheet h2,#detailHeader h2{font-family:Impact,"Arial Black",sans-serif}.track{border:var(--line);border-radius:0;background:#fff;box-shadow:3px 3px var(--ink)}#fill{background:repeating-linear-gradient(135deg,var(--red) 0 12px,#ff7272 12px 22px);border-radius:0}.track:before{content:"";position:absolute}.sheet .primary{margin-top:20px}
+#toast{border:var(--line);border-radius:0;background:var(--yellow);box-shadow:6px 6px var(--ink);font-family:Impact,"Arial Black",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+#tip{border:var(--line);border-radius:50%;box-shadow:5px 5px var(--ink);font-weight:700}#tip:after{border-color:var(--ink)}
+.comic #save.busy:after{background:var(--red);box-shadow:0 0 0 2px var(--ink)}.comic #fill:after{color:var(--red)}
+
+:root{--ink:#000;--red:#ca1222;--line:3px solid var(--ink)}
+.summary{transform:none;padding-right:20px;background:radial-gradient(#fff 1px,transparent 1px) right top/6px 6px no-repeat,#000}
+.summary:after{display:none}
+.manga-badge{right:4px;top:-22px;clip-path:none;border-radius:48% 44% 45% 41%;padding:5px 12px;transform:rotate(-8deg);font-style:italic}
+.manga-badge:after{content:'';position:absolute;right:20%;bottom:-9px;width:10px;height:10px;background:var(--red);border-bottom:var(--line);border-right:var(--line);transform:skewY(-15deg) rotate(45deg)}
+.summary .row:first-of-type{margin-top:10px}
+#breakdown{border:var(--line);padding:0 12px 12px;margin-top:25px;box-shadow:var(--shadow);background:radial-gradient(#bbb 1px,transparent 1px) 0 0/6px 6px,#fff}
+#breakdown h2{margin-top:12px}#chart .row{background:#fff;padding:4px 6px;font-weight:700}
+meter::-moz-meter-bar{background:repeating-linear-gradient(135deg,var(--red) 0 8px,#fff 8px 11px)}
+meter::-webkit-meter-optimum-value,#fill{background:repeating-linear-gradient(135deg,var(--red) 0 9px,#fff 9px 12px,#000 12px 14px)}
+#savings:before{background:var(--red)}#savings .coin,#detailHeader .coin{background:#fff;color:var(--red)}
+.entry:nth-child(n){transform:none}.entry:after{display:none}
+#tip{border-radius:14px}.sheet{margin:auto auto 0;box-shadow:none}
+.primary:focus-visible,.icon:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+@media(max-width:620px){main{border-inline:none}.period select{max-width:95px}}
