@@ -4,13 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101010">
-<title>Pocket Ledger · Catatan keuangan</title>
+<title>Tap Saku · Catatan keuangan</title>
 <link rel="stylesheet" href="style.css?v=dark-jelly">
+<script src="google-drive-config.js?v=tap-saku"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script defer src="ledger.js?v=dark-jelly"></script>
+<script defer src="google-drive.js?v=tap-saku"></script>
 </head>
 <body>
-<main>
-  <header class="row"><h1><span aria-hidden="true">✦</span> Pocket Ledger</h1>
+<section id="loginGate" class="login-gate" aria-labelledby="loginTitle">
+  <div class="login-card">
+    <div class="manga-badge" aria-hidden="true">TAP!</div>
+    <span class="login-mark" aria-hidden="true">✦</span>
+    <h1 id="loginTitle">Tap Saku</h1>
+    <p>Cadangkan catatan keuanganmu ke folder privat aplikasi di Google Drive.</p>
+    <button id="googleLogin" class="google-login" type="button">
+      <span aria-hidden="true">G</span> Masuk dengan Google
+    </button>
+    <p id="loginStatus" class="login-status" role="status">Masuk untuk menghubungkan Google Drive, atau lanjutkan secara lokal.</p>
+    <button id="localMode" class="text-button" type="button">Gunakan perangkat ini saja</button>
+  </div>
+</section>
+<main hidden>
+  <header class="row"><h1><span aria-hidden="true">✦</span> Tap Saku</h1>
     <div class="header-actions">
       <button id="theme" aria-label="Mode gelap" aria-pressed="true" class="icon">☾</button>
       <button id="settings" aria-label="Pengaturan" class="icon">⚙</button>
@@ -53,7 +69,12 @@
   <section><div class="row"><h2 id="settingsTitle">Pengaturan</h2><button class="icon" data-close aria-label="Tutup">×</button></div>
     <label class="row">Kurangi gerakan<input type="checkbox" role="switch" id="reduce"></label>
     <label class="row">Efek komik<input type="checkbox" role="switch" id="comic"></label>
-    <p>Catatan tersimpan di perangkat ini. Saldo rupiah dan dolar AS dihitung terpisah.</p>
+    <p>Catatan rupiah dan dolar AS dihitung terpisah.</p>
+    <p id="accountStatus" class="account-status" role="status"></p>
+    <button id="connectGoogle" type="button" hidden>Hubungkan Google</button>
+    <button id="syncNow" class="primary" type="button" hidden>Cadangkan ke Drive</button>
+    <button id="restoreDrive" type="button" hidden>Pulihkan cadangan terbaru</button>
+    <button id="googleLogout" class="text-button" type="button" hidden>Keluar dari Google</button>
   </section>
 </dialog>
 <dialog id="editor" class="sheet" aria-labelledby="title">

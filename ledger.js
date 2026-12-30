@@ -1,5 +1,10 @@
 const $ = id => document.getElementById(id);
 const store = 'pocket-ledger-v1';
+let storageSuffix = '';
+const storageKey = key => key + storageSuffix;
+const validRows = value => Array.isArray(value) && value.every(row => row &&
+  ['income','expense','saving'].includes(row.kind) && Number.isSafeInteger(row.cents) &&
+  row.cents > 0 && /^\d{4}-\d\d-\d\d$/.test(row.date) && typeof row.category === 'string');
 const categories = {Food:'Makanan', Housing:'Tempat tinggal', Transport:'Transportasi', Shopping:'Belanja', Health:'Kesehatan', Entertainment:'Hiburan', Salary:'Gaji', Other:'Lainnya', Saving:'Tabungan'};
 const types = {income:'Pemasukan', expense:'Pengeluaran', saving:'Tabungan'};
 const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -11,8 +16,8 @@ function today() {
 }
 function load() {
   try {
-    rows = JSON.parse(localStorage.getItem(store) || '[]');
-    settings = JSON.parse(localStorage.getItem('ledger-settings') || '{}');
+    rows = JSON.parse(localStorage.getItem(storageKey(store)) || '[]');
+    settings = JSON.parse(localStorage.getItem(storageKey('ledger-settings')) || '{}');
     if (!Array.isArray(rows) || !rows.every(r => types[r.kind] && Number.isSafeInteger(r.cents) && r.cents > 0 && /^\d{4}-\d\d-\d\d$/.test(r.date))) throw Error();
   } catch {
     document.querySelector('main').textContent = 'Catatan tidak dapat dibaca. Periksa penyimpanan perangkat.';
@@ -51,7 +56,7 @@ function jellyClick(event) {
   ], {duration:440, easing:'ease-out'}));
 }
 function remember() {
-  try { localStorage.setItem('ledger-settings',JSON.stringify(settings)); }
+  try { localStorage.setItem(storageKey('ledger-settings'),JSON.stringify(settings)); window.dispatchEvent(new Event('tap-saku-data-changed')); }
   catch { notify('Pengaturan tidak tersimpan.'); }
 }
 function effect(node, text) {
@@ -265,9 +270,10 @@ function rate(value, animate=true) {
 }
 function save(next, record) {
   if ($('save').disabled) return;
-  try { localStorage.setItem(store,JSON.stringify(next)); }
+  try { localStorage.setItem(storageKey(store),JSON.stringify(next)); }
   catch { $('error').textContent = 'Gagal menyimpan. Periksa ruang penyimpanan.'; return; }
   rows = next;
+  window.dispatchEvent(new Event('tap-saku-data-changed'));
   if (record) {
     month = record.date.slice(0,7);
     if (filter !== record.kind) filter = 'all';
@@ -288,7 +294,8 @@ function save(next, record) {
   },reduced()?0:300);
 }
 function init() {
-  if (!load()) return;
+  rows = [];
+  settings = {};
   applyTheme();
   $('theme').onclick = () => {
     settings.theme = settings.theme === 'light' ? 'dark' : 'light';
